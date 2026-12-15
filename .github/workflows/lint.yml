@@ -17,14 +17,17 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Enable corepack
+        run: corepack enable
+
       - name: Set up Node
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          cache: "npm"
-          cache-dependency-path: "**/package-lock.json"
+          cache: "pnpm"
+          cache-dependency-path: "**/pnpm-lock.yaml"
           node-version: "24.22.3"
 
       - name: Run linter
         run: |
-          npm ci
-          npm run lint
+          pnpm install --frozen-lockfile
+          pnpm run lint

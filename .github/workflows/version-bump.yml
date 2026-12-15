@@ -84,11 +84,23 @@ jobs:
             echo "No changes to commit!"
           fi
 
+      - name: Enable corepack
+        if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
+        run: corepack enable
+
+      - name: Set up Node
+        if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          cache: "pnpm"
+          cache-dependency-path: "**/pnpm-lock.yaml"
+          node-version: "24.22.3"
+
       - name: Run prettier
         if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
         run: |
-          npm ci
-          npm run prettier
+          pnpm install --frozen-lockfile
+          pnpm run prettier
 
       - name: Commit files
         if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}

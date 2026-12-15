@@ -13,6 +13,11 @@
     "url": "https://github.com/bitwarden/sm-ansible/issues"
   },
   "homepage": "https://github.com/bitwarden/sm-ansible#readme",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12.21.0"
+  },
   "devDependencies": {
     "husky": "9.1.7",
     "lint-staged": "16.4.0",
