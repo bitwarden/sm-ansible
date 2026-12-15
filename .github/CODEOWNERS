@@ -7,15 +7,15 @@
 # Default owners
 * @bitwarden/team-secrets-manager-dev
 
-## BRE team owns these workflows ##
-.github/workflows/publish-to-galaxy.yml @bitwarden/dept-bre
-.github/workflows/version-bump.yml @bitwarden/dept-bre
+## Release Tooling team owns these workflows ##
+.github/workflows/publish-to-galaxy.yml @bitwarden/team-release-tooling
+.github/workflows/version-bump.yml @bitwarden/team-release-tooling
 
-# BRE Automations
+# Release Tooling automations
 galaxy.yml
 
 # Docker-related files
-**/Dockerfile @bitwarden/team-appsec @bitwarden/dept-bre
-**/*.dockerignore @bitwarden/team-appsec @bitwarden/dept-bre
-**/entrypoint.sh @bitwarden/team-appsec @bitwarden/dept-bre
-**/docker-compose.yml @bitwarden/team-appsec @bitwarden/dept-bre
+**/Dockerfile @bitwarden/team-appsec @bitwarden/team-build-tooling
+**/*.dockerignore @bitwarden/team-appsec @bitwarden/team-build-tooling
+**/entrypoint.sh @bitwarden/team-appsec @bitwarden/team-build-tooling
+**/docker-compose.yml @bitwarden/team-appsec @bitwarden/team-build-tooling
