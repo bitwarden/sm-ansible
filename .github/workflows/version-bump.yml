@@ -84,11 +84,34 @@ jobs:
             echo "No changes to commit!"
           fi
 
+      - name: Set up Node
+        if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Enable Corepack
+        if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
+        run: corepack enable && corepack prepare --activate
+
+      - name: Get pnpm store path
+        if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-store-
+
       - name: Run prettier
         if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
         run: |
-          npm ci
-          npm run prettier
+          pnpm install --frozen-lockfile
+          pnpm run prettier
 
       - name: Commit files
         if: ${{ steps.version-changed.outputs.changes_to_commit == 'TRUE' }}
