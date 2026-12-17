@@ -31,12 +31,13 @@ build_ignore:
   - .github
   - .husky
   - .idea
+  - .nvmrc
   - .vagrant
   - .venv
   - .vscode
   - __pycache__
   - ansible.cfg
   - package.json
-  - package-lock.json
+  - pnpm-lock.yaml
   - requirements.txt
   - tests

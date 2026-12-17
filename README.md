@@ -80,3 +80,15 @@ export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
 See
 [running on macos as a control node](https://docs.ansible.com/ansible/latest/reference_appendices/faq.html#running-on-macos-as-a-control-node)
 and [this GitHub issue](https://github.com/ansible/ansible/issues/49207) for more details.
+
+## Development
+
+This repository uses [pnpm](https://pnpm.io/) for its Node tooling (Prettier, lint-staged and the
+husky pre-commit hook). The pnpm version is pinned in the `packageManager` field of `package.json`
+and is installed by [Corepack](https://github.com/nodejs/corepack).
+
+1. Install the Node version listed in `.nvmrc` (for example, with `nvm install`).
+2. Enable Corepack: `corepack enable`. Node 25 and later no longer bundle Corepack, so on those
+   versions run `npm install -g corepack` first.
+3. Install dependencies: `pnpm install --frozen-lockfile`
+4. Check formatting: `pnpm run lint`
