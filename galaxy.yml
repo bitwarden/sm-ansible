@@ -39,6 +39,5 @@ build_ignore:
   - ansible.cfg
   - package.json
   - pnpm-lock.yaml
-  - pnpm-workspace.yaml
   - requirements.txt
   - tests
