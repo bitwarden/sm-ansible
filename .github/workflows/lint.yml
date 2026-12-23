@@ -20,11 +20,23 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          cache: "npm"
-          cache-dependency-path: "**/package-lock.json"
-          node-version: "24.22.3"
+          node-version-file: ".nvmrc"
+
+      - name: Enable Corepack
+        run: corepack enable && corepack prepare --activate
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-store-
 
       - name: Run linter
         run: |
-          npm ci
-          npm run lint
+          pnpm install --frozen-lockfile
+          pnpm run lint
