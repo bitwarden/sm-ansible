@@ -38,12 +38,6 @@
       "groupName": "nuget minor",
       "matchManagers": ["nuget"],
       "matchUpdateTypes": ["minor", "patch"]
-    },
-    {
-      "description": "pnpm version changes need AppSec approval (VULN-545 C1) and are updated manually",
-      "matchManagers": ["npm"],
-      "matchDepNames": ["pnpm"],
-      "enabled": false
     }
   ]
 }
